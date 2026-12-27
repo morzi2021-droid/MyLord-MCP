@@ -1,0 +1,12 @@
+target/
+build/
+*.bak
+*.tar.gz
+*.tmp
+*.swp
+.env
+.env.*
+*.pem
+*.key
+*.token
+workflow/

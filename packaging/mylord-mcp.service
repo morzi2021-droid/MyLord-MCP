@@ -1,0 +1,24 @@
+[Unit]
+Description=MyLord MCP — 원격 MCP 서버
+Documentation=file://%h/.config/mylord-mcp/config.toml
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 서버가 종료 시 실행 중인 백그라운드 Job 및 브리지 프로세스 그룹을 직접 정리(SIGTERM → 대기 → SIGKILL)하므로
+# KillMode=process 로 유지한다.
+KillMode=process
+ExecStart=%h/.local/bin/mylord-mcp run
+Restart=on-failure
+RestartSec=5
+# user 서비스의 기본 PATH 에는 ~/.local/bin 이 없으므로 run_command 가 쓸 PATH 를 명시
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# 원격에서 들어온 셸(run_command)이 sudo/su/pkexec 로 권한 상승하지 못하게 막는다.
+# (원격 sudo 가 꼭 필요하다면 이 줄을 지우세요 — 권장하지 않습니다)
+NoNewPrivileges=yes
+
+[Install]
+# 헤드리스/SSH 전용 서버에서는 WantedBy=default.target 으로 변경하고
+# `loginctl enable-linger $USER` 를 실행하세요.
+WantedBy=graphical-session.target
