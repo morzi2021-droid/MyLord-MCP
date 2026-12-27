@@ -39,6 +39,7 @@ fn main() { println!("mylord-mcp 0.0.1 {}", env!("MYLORD_BUILD_COMMIT")); }
 EOF
 cargo generate-lockfile --offline
 touch tests/instance.rs packaging/mylord-mcp.service CHANGELOG.md
+cp -- "$root/LICENSE" LICENSE
 echo '문서 기준: MyLord MCP v0.0.1' > README.md
 printf '#!/bin/sh\necho STALE\n' > target/release/mylord-mcp
 chmod +x target/release/mylord-mcp
@@ -75,8 +76,13 @@ mv -- tests/instance.rs "$tmp/instance.rs"
 if bash scripts/package.sh "$tmp/out"; then exit 1; fi
 [[ -z "$(ls -A -- "$tmp/out")" ]]
 mv -- "$tmp/instance.rs" tests/instance.rs
+mv -- LICENSE "$tmp/LICENSE"
+if bash scripts/package.sh "$tmp/out"; then exit 1; fi
+[[ -z "$(ls -A -- "$tmp/out")" ]]
+mv -- "$tmp/LICENSE" LICENSE
 bash scripts/package.sh "$tmp/out" --verify
 tar -tzf "$archive" >/dev/null
+[[ "$(tar -xOzf "$archive" mylord-mcp-v0.0.1/LICENSE)" == "$(cat LICENSE)" ]]
 sum="$(sha256sum -- "$archive")"
 if bash scripts/package.sh "$tmp/out"; then exit 1; fi
 [[ "$(sha256sum -- "$archive")" == "$sum" ]]

@@ -1,6 +1,7 @@
 [package]
 name = "mylord-mcp"
 version = "0.8.3"
+license = "MIT"
 description = "MyLord MCP — 웹 AI(Claude/ChatGPT/Gemini)와 Linux PC에서 바이브 코딩하는 경량 원격 MCP 서버 (기본 도구 12개)"
 edition = "2024"
 rust-version = "1.100"

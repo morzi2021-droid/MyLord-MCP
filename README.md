@@ -240,3 +240,7 @@ bash scripts/package.sh --verify
 </details>
 
 버그 수정과 버전별 변경 사항: [CHANGELOG.md](./CHANGELOG.md).
+
+## 라이선스
+
+[MIT License](./LICENSE)로 배포합니다. 저작권 및 라이선스 고지를 유지하면 사용, 수정, 재배포할 수 있습니다.

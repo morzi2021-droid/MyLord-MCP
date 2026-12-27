@@ -6,7 +6,7 @@
 # 결과: <출력폴더>/mylord-mcp-vX.Y.Z.tar.gz   (기본 출력폴더: 이 폴더의 상위 폴더)
 #   - 버전은 Cargo.toml 의 [package].version 을 단일 진실 원천으로 읽습니다.
 #   - Cargo.toml / Cargo.lock / README.md 3중 버전 일치를 검증합니다.
-#   - 포함: Cargo.toml, Cargo.lock, build.rs, README.md, CHANGELOG.md, install.sh, src/, scripts/, packaging/, tests/
+#   - 포함: Cargo.toml, Cargo.lock, build.rs, README.md, CHANGELOG.md, LICENSE, install.sh, src/, scripts/, packaging/, tests/
 #   - 제외: .git, target/, build/, *.bak, *.tmp, *.swp 등
 #   --verify: 만든 압축파일을 임시 폴더에 풀어 release 빌드가 되고 버전 접두어가 맞는지 확인합니다.
 set -euo pipefail
@@ -54,7 +54,7 @@ NAME="mylord-mcp-v$VER"
 ARCHIVE="$OUT_DIR/$NAME.tar.gz"
 [[ ! -e "$ARCHIVE" && ! -L "$ARCHIVE" ]] || die "이미 있습니다: $ARCHIVE (덮어쓰지 않습니다. 지우거나 다른 폴더를 지정하세요)"
 
-FILES=(Cargo.toml Cargo.lock build.rs README.md CHANGELOG.md install.sh src scripts packaging tests)
+FILES=(Cargo.toml Cargo.lock build.rs README.md CHANGELOG.md LICENSE install.sh src scripts packaging tests)
 for f in "${FILES[@]}"; do [ -e "$f" ] || die "필수 파일이 없습니다: $f"; done
 
 STAGE="$(mktemp -d)"
@@ -73,7 +73,7 @@ tar --owner=0 --group=0 --numeric-owner -C "$STAGE" -czf "$CANDIDATE" "$NAME"
 
 # 구조 및 오염 검사 (파이프 조기 종료 SIGPIPE 방지 위해 목록을 1회만 수집)
 LISTING="$(tar -tzf "$CANDIDATE")"
-for required in CHANGELOG.md tests/instance.rs; do
+for required in CHANGELOG.md LICENSE tests/instance.rs; do
   grep -Fxq "$NAME/$required" <<< "$LISTING" || die "압축에 필수 파일이 없습니다: $required"
 done
 if grep -qv "^$NAME/" <<< "$LISTING"; then die "압축 구조 오류: $NAME/ 밖의 항목이 있습니다"; fi
