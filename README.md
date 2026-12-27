@@ -2,26 +2,28 @@
 
 **웹 AI와 Linux PC를 연결하는 가벼운 원격 MCP 서버입니다.**
 
+[🌐 공식 홈페이지](https://morzi2021-droid.github.io/) · [📦 최신 릴리스](https://github.com/morzi2021-droid/MyLord-MCP/releases/latest) · [📋 변경 이력](./CHANGELOG.md)
+
 파일과 터미널 명령을 지원하는 MCP(Model Context Protocol) 연결을 통해, 코드나 실행 결과를 매번 복사할 필요 없이 ChatGPT·Claude·Gemini 같은 원격 MCP 지원 클라이언트에서 작업할 수 있습니다.
 
 > **문서 기준:** MyLord MCP v0.8.3 / 2026-12-27 (KST)<br>
 > Linux용 · Rust 2024 edition · [변경 이력](./CHANGELOG.md)
 
-## 무엇을 할 수 있나요?
+## ✨ 무엇을 할 수 있나요?
 
-- 프로젝트 파일 읽기, 검색, 코드 구조 탐색
-- 파일 만들기·수정, 터미널 명령 실행, Git 확인과 커밋
-- 오래 걸리는 작업은 백그라운드 Job으로 이어서 실행하고 로그 확인
-- 작업 폴더 제한, 읽기 전용 모드, OAuth 2.1 및 토큰 인증
-- 별도의 Node.js/Python 런타임 없이 동작하는 Rust 실행 파일과 핵심 도구 12개
+- 🔍 **파일과 코드 탐색** — 프로젝트 파일 읽기, 검색, 코드 구조 탐색
+- 🛠️ **개발 작업** — 파일 만들기·수정, 터미널 명령 실행, Git 확인과 커밋
+- ⏱️ **백그라운드 Job** — 오래 걸리는 작업을 이어서 실행하고 로그 확인
+- 🔐 **연결 권한** — 작업 폴더 제한, 읽기 전용 모드, OAuth 2.1 및 토큰 인증
+- ⚡ **가벼운 실행 환경** — 별도의 Node.js/Python 런타임 없이 동작하는 Rust 실행 파일과 핵심 도구 12개
 
-## 처음 사용하기
+## 🚀 처음 사용하기
 
-### 1. 준비 및 설치
+### 1. 📦 준비 및 설치
 
 Linux에서 Rust `1.100` 이상, Git, Bash와 Rust 빌드에 필요한 시스템 개발 도구(예: Debian/Ubuntu의 `build-essential`, Arch Linux의 `base-devel`)가 필요합니다. Rust 버전은 `rustc --version`으로 확인할 수 있습니다. 설치가 필요하면 [Rust 공식 설치 안내](https://rust-lang.org/tools/install/)를 참고하세요.
 
-GitHub 저장소의 **Releases**에서 `mylord-mcp-v0.8.3.tar.gz` 소스 배포본을 내려받고 다음 명령을 실행합니다. 설치 중 소스를 컴파일하므로 시간이 걸릴 수 있으며, 처음 의존성을 내려받을 때 인터넷이 필요할 수 있습니다.
+GitHub 저장소의 **[Releases](https://github.com/morzi2021-droid/MyLord-MCP/releases)**에서 `mylord-mcp-v0.8.3.tar.gz` 소스 배포본을 내려받고 다음 명령을 실행합니다. 설치 중 소스를 컴파일하므로 시간이 걸릴 수 있으며, 처음 의존성을 내려받을 때 인터넷이 필요할 수 있습니다.
 
 ~~~bash
 tar -xzf mylord-mcp-v0.8.3.tar.gz
@@ -38,7 +40,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 fish 셸은 `fish_add_path ~/.local/bin`을 사용합니다.
 
-### 2. 파일을 읽기만 허용하는 설정부터 시작하기
+### 2. 🔒 파일을 읽기만 허용하는 설정부터 시작하기
 
 연결 전에 AI가 접근할 전용 폴더를 만들어 주세요.
 
@@ -65,7 +67,7 @@ read_only = true
 
 다른 설정은 그대로 두면 됩니다. 기본값은 홈 전체이므로 실제 프로젝트에 연결할 때도 필요한 폴더만 지정하는 것을 권장합니다.
 
-### 3. PC 내부에서 먼저 실행 확인하기
+### 3. ✅ PC 내부에서 먼저 실행 확인하기
 
 ~~~bash
 mylord-mcp doctor
@@ -81,7 +83,7 @@ mylord-mcp tools
 
 이 단계에서는 터널 없이 PC 내부에서만 서버 실행을 확인합니다. `Ctrl+C`로 직접 실행한 서버를 종료할 수 있습니다.
 
-### 4. 웹 AI에 연결하기
+### 4. 🌐 웹 AI에 연결하기
 
 웹 AI에서 PC에 접근하려면 HTTPS 주소가 필요합니다. 로컬 테스트를 종료한 뒤 설정 파일에서 접속 방식을 선택합니다.
 
@@ -103,7 +105,7 @@ mylord-mcp tools
 
 읽기 연결이 성공했다면 필요한 경우에만 `read_only = false`로 변경하고 현재 방식으로 서버를 재시작하여 편집·실행 기능을 사용할 수 있습니다.
 
-## 주요 명령어
+## 💻 주요 명령어
 
 | 명령어 | 설명 |
 |---|---|
@@ -120,7 +122,7 @@ mylord-mcp tools
 
 `logs -f` 또는 `logs -c -f`에서 `Ctrl+C`를 누르면 로그 보기만 종료합니다. `start`가 시작한 로그 보기 화면에서는 서버도 함께 종료됩니다. systemd 사용자 서비스가 없는 환경에서는 `--fg`로 실행하세요.
 
-## 핵심 도구 12개
+## 🧰 핵심 도구 12개
 
 | 구분 | 도구 |
 |---|---|
@@ -132,15 +134,15 @@ mylord-mcp tools
 
 긴 명령의 첫 응답에 Job ID가 나오면 명령을 다시 실행하지 말고 `job_read`로 상태와 로그를 확인하세요. 대용량 로그는 `log_offset`으로 이어 읽을 수 있습니다. 검색 결과의 `next_cursor`도 다음 호출에 전달할 수 있습니다.
 
-## 사용 전 보안 확인
+## 🛡️ 사용 전 보안 확인
 
-- ★ 인증 토큰과 OAuth 저장소·감사 로그는 외부에 공유하지 마세요.
+- ⚠️ **인증 토큰과 OAuth 저장소·감사 로그는 외부에 공유하지 마세요.**
 - 파일 도구는 설정한 작업 폴더 경계를 확인합니다. 그러나 일반 모드에서 명령 실행과 외부 브리지는 서버를 실행한 사용자의 권한으로 동작합니다. MyLord MCP는 OS 수준의 샌드박스가 아닙니다.
 - 처음에는 읽기 전용으로 사용하고, 필요한 경우에만 쓰기·실행을 허용하세요. 신뢰할 수 없는 브리지와 저장소를 연결하지 마세요.
 - HTTP 서버는 `127.0.0.1`에만 바인딩되지만 터널을 사용하면 외부에서 접속할 수 있습니다. 인증을 유지하고 작업이 끝나면 서버를 종료하세요.
 - `get_workspace_info`를 비롯한 도구는 연결된 AI에 시스템 정보 및 작업 결과를 전달할 수 있습니다. 신뢰하는 서비스에만 연결하세요.
 
-## 업그레이드 및 롤백
+## 🔄 업그레이드 및 롤백
 
 기존 서버와 진행 중인 작업을 먼저 종료하고 해당 인스턴스의 설정·OAuth 저장소 등 필요한 데이터를 보호된 위치에 백업하세요. 새 소스에서 `bash install.sh`를 실행한 후 서버를 시작하고 `mylord-mcp version`과 `doctor`로 확인합니다.
 
@@ -151,7 +153,7 @@ mylord-mcp tools
 - Tailscale: 새 버전은 자신이 실행한 Funnel 세션만 종료합니다. 구버전의 포트 매핑이 남으면 시작을 거부하므로 소유권을 먼저 확인하세요. 다른 서비스의 매핑은 변경하지 않습니다.
 
 <details>
-<summary>고급 설정 및 CLI 참고</summary>
+<summary>⚙️ 고급 설정 및 CLI 참고</summary>
 
 설정 파일 기본 위치: `~/.config/mylord-mcp/config.toml` (0600). 환경 변수 `MYLORD_MCP_CONFIG`로 다른 경로를 사용할 때는 직접 실행 모드를 사용하세요. `XDG_CONFIG_HOME`과 `XDG_DATA_HOME`도 지원합니다.
 
@@ -208,7 +210,7 @@ max_description_chars = 160
 </details>
 
 <details>
-<summary>설치된 파일, 제거 및 개발자 참고</summary>
+<summary>🧑‍💻 설치된 파일, 제거 및 개발자 참고</summary>
 
 기본 경로:
 
@@ -241,6 +243,6 @@ bash scripts/package.sh --verify
 
 버그 수정과 버전별 변경 사항: [CHANGELOG.md](./CHANGELOG.md).
 
-## 라이선스
+## 📜 라이선스
 
 [MIT License](./LICENSE)로 배포합니다. 저작권 및 라이선스 고지를 유지하면 사용, 수정, 재배포할 수 있습니다.
