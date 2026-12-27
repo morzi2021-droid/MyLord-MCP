@@ -1,4 +1,4 @@
-# MyLord MCP
+# 👑 MyLord MCP
 
 **웹 AI와 Linux PC를 연결하는 가벼운 원격 MCP 서버입니다.**
 
